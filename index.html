@@ -1,0 +1,81 @@
+
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Amor por Você</title>
+<style>
+:root{
+  --verde:#0f3d2e;
+  --azul:#0a2540;
+  --preto:#000000;
+  --claro:#e0f2f1;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+  background:linear-gradient(135deg,var(--preto),var(--azul),var(--verde));
+  color:var(--claro);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+canvas{position:fixed;top:0;left:0;z-index:-2;}/* Rio animado */ .river{ position:fixed;bottom:0;left:0;width:200%;height:120px; background:linear-gradient(90deg,transparent,rgba(10,80,120,.4),transparent); animation:flow 20s linear infinite;z-index:-1; } @keyframes flow{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;} .hidden{display:none;}
+
+button{ padding:15px 30px;border:none;border-radius:30px; background:linear-gradient(45deg,var(--verde),var(--azul));color:#fff; font-size:1.1rem;cursor:pointer;box-shadow:0 0 15px rgba(0,0,0,0.5); transition:.3s; } button:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(0,255,200,0.6);}
+
+.fade-in{animation:fadeIn 1.5s ease forwards;} @keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+.card{ background:rgba(0,0,0,0.6);border-radius:22px;padding:25px;margin:18px 0; max-width:680px;width:100%;box-shadow:0 0 30px rgba(0,0,0,0.7); } .card h2{color:#7fffd4;margin-bottom:10px;} .card p{line-height:1.7;}
+
+/* Digitação */ .typing{border-right:2px solid #7fffd4;white-space:nowrap;overflow:hidden;animation:blink .7s infinite;} @keyframes blink{50%{border-color:transparent;}}
+
+/* Galeria */ .gallery{display:flex;gap:15px;overflow-x:auto;padding:10px;scroll-snap-type:x mandatory;} .gallery img{width:220px;border-radius:20px;scroll-snap-align:center;}
+
+/* Corações */ .heart{position:fixed;font-size:20px;animation:float 2s ease forwards;pointer-events:none;} @keyframes float{to{transform:translateY(-120px);opacity:0;}}
+
+nav{position:fixed;bottom:0;width:100%;display:flex;justify-content:space-around;background:rgba(0,0,0,0.7);padding:10px 0;backdrop-filter:blur(6px);} nav button{padding:10px 15px;font-size:.9rem;}
+
+.audio-btn{position:fixed;top:15px;right:15px;z-index:10;}
+
+input{padding:12px;border-radius:20px;border:none;margin:10px 0;text-align:center;}
+
+@media(max-width:600px){.card p{font-size:.95rem;}} </style>
+
+</head>
+<body onclick="spawnHeart(event)"><canvas id="particles"></canvas>
+
+<div class="river"></div><!-- Tela Senha --><section id="lock" class="screen fade-in">
+  <h1>🔒 Acesso Especial</h1>
+  <p>Somente quem é meu amor pode entrar</p>
+  <input type="password" id="senha" placeholder="Digite a senha">
+  <button onclick="checkPassword()">Entrar</button>
+</section><!-- Tela Inicial --><section id="start" class="screen hidden">
+  <h1 class="typing" id="typingText"></h1>
+  <p style="margin:20px 0;">Uma história que corre como um rio 💚</p>
+  <button onclick="enterSite()">Começar</button>
+</section><!-- Conteúdo --><section id="main" class="screen hidden"><div class="card fade-in"><h2>Meu amor por você, meu ribeirinho</h2><p>Onde a nossa história se encontra<br>E eu para sempre serei a sua Dory</p></div><div class="card fade-in"><h2>A Força e a Calmaria</h2><p>Sua força me inspira.<br>Sua calmaria me acolhe.<br>Seu sorriso ilumina.<br>Sua presença é meu lar.</p></div><div class="card fade-in"><h2>O Post de Política que Mudou Tudo</h2><p>Um post, uma conversa… e um amor para a vida inteira 💙</p></div><div class="card fade-in"><h2>Nossas Memórias</h2><div class="gallery"><img src="foto1.jpg"><img src="foto2.jpg"><img src="foto3.jpg"></div></div><div class="card fade-in"><h2>Navegando com a Dory</h2><p>Prometo ser sua parceira em cada aventura, hoje e sempre.</p></div><div class="card fade-in"><h2>Mensagem Final</h2><p>Você é o meu para sempre.<br><em>Para sempre sua Dory 💙</em></p></div></section><nav id="nav" class="hidden"><button onclick="scrollToTop()">Início</button><button onclick="scrollToBottom()">Final</button></nav><button class="audio-btn" onclick="toggleMusic()">🎵</button> <audio id="music" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<script>
+// Senha
+function checkPassword(){if(senha.value==='doryeribeirinho'){lock.classList.add('hidden');start.classList.remove('hidden');typeText();}else alert('Senha incorreta 💔');}
+
+// Digitação
+const text='Meu Amor por Você';let i=0;function typeText(){if(i<text.length){typingText.innerHTML+=text.charAt(i);i++;setTimeout(typeText,120);}}
+
+// Navegação
+function enterSite(){start.classList.add('hidden');main.classList.remove('hidden');nav.classList.remove('hidden');}
+function scrollToTop(){scrollTo({top:0,behavior:'smooth'});}function scrollToBottom(){scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
+
+// Música
+const music=document.getElementById('music');function toggleMusic(){music.paused?music.play():music.pause();}
+
+// Partículas
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');canvas.width=innerWidth;canvas.height=innerHeight;
+let particles=Array.from({length:90},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,s:Math.random()*0.5+0.2}));
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(127,255,212,0.6)';ctx.fill();p.y-=p.s;if(p.y<0)p.y=canvas.height;});requestAnimationFrame(animate);}animate();
+
+// Corações
+function spawnHeart(e){const h=document.createElement('div');h.className='heart';h.innerHTML='💚';h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),2000);}
+</script></body>
+</html>
